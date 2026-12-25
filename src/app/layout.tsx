@@ -1,0 +1,61 @@
+import type { Metadata, Viewport } from "next";
+import { Archivo_Black, Inter, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+
+const archivoBlack = Archivo_Black({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "COMMENTSECTION — Guess the Song from Real YouTube Comments",
+  description:
+    "Play on mute. Read 5 real YouTube comments from vague to unhinged and name the track before clue 5. Challenge friends on the exact same 5 songs.",
+  openGraph: {
+    title: "COMMENTSECTION — Guess the Song from Its YouTube Comments",
+    description:
+      "5 real YouTube comments. Zero audio. Can you name the song before clue 5?",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "COMMENTSECTION — Guess the Song on Mute",
+    description:
+      "Read 5 real YouTube comments and name the track. No audio needed.",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#090909",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${archivoBlack.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <body>{children}</body>
+    </html>
+  );
+}
