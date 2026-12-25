@@ -92,9 +92,9 @@ export function selectFiveProgressiveClues(
 ): [CommentClue, CommentClue, CommentClue, CommentClue, CommentClue] {
   const normalized = rawComments
     .map((c, idx) => {
-      const text = String(c.text ?? c.comment ?? c.content ?? "").replace(/\s+/g, " ").trim();
+      const text = String(c.comment ?? c.text ?? c.content ?? "").replace(/\s+/g, " ").trim();
       const likesNum = Number(c.likes ?? c.likeCount ?? c.voteCount ?? 0) || 0;
-      const age = String(c.publishedTimeText ?? c.publishedAt ?? c.date ?? "recent").slice(0, 20);
+      const age = String(c.publishedRelative ?? c.publishedTimeText ?? c.published ?? "recent").slice(0, 20);
       const author = String(c.author ?? c.authorName ?? "");
       return { text, likesNum, age, author, idx };
     })
@@ -240,10 +240,10 @@ export async function fetchLiveSongFromMindcase(youtubeUrlOrId: string): Promise
 
   const v = videoRows[0] ?? {};
   const rawTitle = String(v.title ?? "Mystery Track");
-  const channel = String(v.channelName ?? v.channel ?? v.author ?? "");
+  const channel = String(v.channel ?? v.channelName ?? v.author ?? "");
   const { title, artist } = parseTitleAndArtist(rawTitle, channel);
-  const viewsLabel = `${formatCompact(v.viewCount as number | string | undefined)} views`;
-  const yearMatch = String(v.date ?? v.publishDate ?? v.publishedAt ?? "").match(/(19|20)\d\d/);
+  const viewsLabel = `${formatCompact((v.views ?? v.viewCount) as number | string | undefined)} views`;
+  const yearMatch = String(v.published ?? v.date ?? v.publishDate ?? v.publishedAt ?? "").match(/(19|20)\d\d/);
   const year = yearMatch ? Number(yearMatch[0]) : 2020;
 
   if (commentRows.length === 0) {
