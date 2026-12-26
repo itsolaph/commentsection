@@ -532,7 +532,7 @@ export function CommentSectionGame() {
                   CLUE {cluesShown} OF 5 · {currentSong.viewsLabel}
                 </h3>
                 <span className="stage-meta">
-                  {currentSong.source === "mindcase-live" ? "LIVE MINDCASE PULL" : "CURATED ARCHIVE"}
+                  {currentSong.source === "mindcase-live" ? "LIVE MINDCASE PULL" : "MINDCASE SNAPSHOT"}
                 </span>
               </div>
 

@@ -16,7 +16,7 @@ export interface SongEntry {
   year: number;
   pack: PackId;
   viewsLabel: string;
-  source: "mindcase-curated" | "mindcase-live";
+  source: "mindcase-seed" | "mindcase-live";
   clues: [CommentClue, CommentClue, CommentClue, CommentClue, CommentClue];
 }
 
