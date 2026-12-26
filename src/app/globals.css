@@ -915,6 +915,10 @@ dialog.rules-dialog::backdrop {
 /* ================= RESPONSIVE MOBILE (390px) ================= */
 
 @media (max-width: 860px) {
+  .stage-shell {
+    padding-bottom: 140px;
+  }
+
   .ticker-wrap {
     display: none;
   }
