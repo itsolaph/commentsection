@@ -10,7 +10,7 @@ import {
   encodeChallengeParam,
 } from "@/lib/game";
 import type { ChallengeComparison, PackId, RoundOutcome, SongEntry } from "@/lib/types";
-import { MindcaseBadge } from "./MindcaseBadge";
+import { MindcaseBadge, trackFinish, trackStart } from "./MindcaseBadge";
 
 type ViewMode = "play" | "packs" | "custom";
 
@@ -137,6 +137,7 @@ export function CommentSectionGame() {
   }, [guessInput, searchableSongs, isCustomRun]);
 
   function finishRound(won: boolean, finalGuesses: string[], usedClues: number) {
+    trackFinish();
     setRoundDone({ won });
     setShowSuggest(false);
     setOutcomes((prev) => [
@@ -156,6 +157,7 @@ export function CommentSectionGame() {
     if (roundDone || !currentSong) return;
     const cleaned = raw.trim();
     if (!cleaned) return;
+    trackStart();
 
     if (checkGuess(cleaned, currentSong)) {
       finishRound(true, [...wrongGuesses, cleaned], cluesShown);
@@ -186,6 +188,7 @@ export function CommentSectionGame() {
 
   function handleSkipClue() {
     if (roundDone || !currentSong) return;
+    trackStart();
     const nextWrong = [...wrongGuesses, "SKIPPED"];
     setWrongGuesses(nextWrong);
     setGuessInput("");
@@ -233,6 +236,7 @@ export function CommentSectionGame() {
       return;
     }
     setCustomLoading(true);
+    trackStart();
     try {
       const res = await fetch("/api/custom", {
         method: "POST",

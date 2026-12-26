@@ -1,17 +1,7 @@
 "use client";
 
-import Script from "next/script";
-
-/**
- * Mindcase attribution + Break the Feed badge mount.
- * Once the official Break the Feed badge script URL is issued on Dec 26,
- * set NEXT_PUBLIC_MINDCASE_BADGE_SCRIPT in Netlify env vars and it activates
- * automatically on every main-action view.
- */
+/** Mindcase attribution. The Break the Feed badge itself is loaded on every page via badge.js in layout.tsx. */
 export function MindcaseBadge() {
-  const badgeScriptSrc = process.env.NEXT_PUBLIC_MINDCASE_BADGE_SCRIPT;
-  const badgeProjectId = process.env.NEXT_PUBLIC_MINDCASE_BADGE_ID;
-
   return (
     <div className="mindcase-slot" data-mindcase-badge="true">
       <div>
@@ -25,13 +15,26 @@ export function MindcaseBadge() {
           Mindcase API ↗
         </a>
       </div>
-      {badgeScriptSrc ? (
-        <Script
-          src={badgeScriptSrc}
-          data-project-id={badgeProjectId || undefined}
-          strategy="afterInteractive"
-        />
-      ) : null}
     </div>
   );
+}
+
+type MindcaseGlobal = { start?: () => void; finish?: () => void };
+
+let started = false;
+let finished = false;
+
+/** Call when a visitor starts the main action (first guess/skip, or builds a custom puzzle). */
+export function trackStart() {
+  if (started || typeof window === "undefined") return;
+  started = true;
+  (window as unknown as { mindcase?: MindcaseGlobal }).mindcase?.start?.();
+}
+
+/** Call when the visitor gets a result (first round revealed). */
+export function trackFinish() {
+  if (finished || typeof window === "undefined") return;
+  trackStart();
+  finished = true;
+  (window as unknown as { mindcase?: MindcaseGlobal }).mindcase?.finish?.();
 }

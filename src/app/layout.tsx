@@ -55,6 +55,13 @@ export default function RootLayout({
       lang="en"
       className={`${archivoBlack.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script
+          src="https://api.mindcase.co/badge.js"
+          data-key="7e825d5b82d149db8c35c0b2618d7f7a"
+          defer
+        ></script>
+      </head>
       <body>{children}</body>
     </html>
   );
