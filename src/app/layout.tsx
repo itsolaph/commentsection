@@ -22,6 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://commentsection-alxe.onrender.com"),
   title: "COMMENTSECTION — Guess the Song from Real YouTube Comments",
   description:
     "Play on mute. Read 5 real YouTube comments from vague to unhinged and name the track before clue 5. Challenge friends on the exact same 5 songs.",
@@ -30,12 +31,14 @@ export const metadata: Metadata = {
     description:
       "5 real YouTube comments. Zero audio. Can you name the song before clue 5?",
     type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "CommentSection — Guess the song from its real YouTube comments" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "COMMENTSECTION — Guess the Song on Mute",
     description:
       "Read 5 real YouTube comments and name the track. No audio needed.",
+    images: ["/og.png"],
   },
 };
 
