@@ -449,6 +449,20 @@ export function CommentSectionGame() {
               <button type="button" className="btn-light" onClick={() => copyShare("grid")}>
                 COPY SCORE + CHALLENGE LINK
               </button>
+              <a
+                href={`https://x.com/intent/post?text=${encodeURIComponent(
+                  buildShareText(
+                    isCustomRun ? "Custom Track" : currentPackMeta.label,
+                    outcomes,
+                    getChallengeUrl()
+                  )
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline-light"
+              >
+                SHARE ON X ↗
+              </a>
               <button type="button" className="btn-outline-light" onClick={() => copyShare("link")}>
                 COPY LINK ONLY
               </button>
