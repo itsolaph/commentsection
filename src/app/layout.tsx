@@ -21,8 +21,12 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "https://commentsection-alxe.onrender.com";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://commentsection-alxe.onrender.com"),
+  metadataBase: new URL(siteUrl),
   title: "COMMENTSECTION — Guess the Song from Real YouTube Comments",
   description:
     "Play on mute. Read 5 real YouTube comments from vague to unhinged and name the track before clue 5. Challenge friends on the exact same 5 songs.",
